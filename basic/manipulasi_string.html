@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulasi String</title>
+</head>
+<body>
+    <p id="length"></p>
+    <p id="indexof"></p>
+    <p id="lastindexof"></p>
+    <p id="search"></p>
+    <p id="slice"></p>
+    <p id="replace"></p>
+    <p id="touppercase"></p>
+
+    <script>
+        let kalimat = "saya belajar java javascript di www.malasngoding.id";
+        let temukan = kalimat.indexOf('malasngoding')
+        let temukan2 = kalimat.lastIndexOf('malasngoding');
+        let cari = kalimat.search('javascript')
+        let filter = kalimat.slice(1, 10)
+        let ganti_kalimat = kalimat.replace('java', 'pemrograman')
+        let kalimat_besar = kalimat.toUpperCase()
+        
+        document.getElementById('length').innerHTML = kalimat.length;
+        document.getElementById('indexof').innerHTML = temukan;
+        document.getElementById('lastindexof').innerHTML = temukan2;
+        document.getElementById('search').innerHTML = cari;
+        document.getElementById('slice').innerHTML = filter;
+        document.getElementById('replace').innerHTML = ganti_kalimat;
+        document.getElementById('touppercase').innerHTML = kalimat_besar;
+    </script>
+</body>
+</html>

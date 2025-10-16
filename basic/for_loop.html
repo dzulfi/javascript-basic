@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Loop</title>
+</head>
+<body>
+    <button onclick="perulangan()">Klik disini</button>
+    <div id="hasil"></div>
+
+    <div id="nama"></div>
+    <div id="alamat"></div>
+    
+    <script>
+        function perulangan() {
+            let teks = '';
+            let x;
+            for (x = 0; x <= 10; x++) {
+                teks += "Angka" + x + "<br>";
+            }
+            document.getElementById('hasil').innerHTML = teks;
+        }
+
+        const array = ['dani', 'bagas', 'bayu', 'panji'];
+        // console.log(array.length);
+        function data () {
+            let nama = '';
+            for (let y = 0; y < array.length; y++) {
+                nama += array[y] + '<br>'
+                // console.log(array[y])
+            }
+            console.log(nama)
+            return nama;
+        }
+
+        const dataAlamat = ['solo', 'sukoharjo', 'klaten'];
+        function address() {
+            let tempat = '';
+            for (let i = 0; i < dataAlamat.length; i++ ) {
+                tempat += dataAlamat[i] + '<br>'
+            }
+            return tempat;
+        }
+
+        const cabang = ['indonesia', 'inggris', 'singapore']
+        cabang.forEach((isi) => {
+            document.write(isi + ', ')
+        })
+
+        document.getElementById('nama').innerHTML = data();
+        document.getElementById('alamat').innerHTML = address()
+    </script>
+</body>
+</html>

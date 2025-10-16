@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switch Case</title>
+</head>
+<body>
+    <div id="hasil"></div>
+
+    <script>
+        const warna = "hitam";
+
+        switch (warna) {
+            case "hitam":
+                teks = "Warna hitam"
+                break;
+            case "merah":
+                teks = "Warna merah"
+                break;
+            case "putih":
+                teks = "Warna putih"
+                break;
+            default:
+                teks = "Warna tidak terdeteksi";
+        }
+
+        document.getElementById('hasil').innerHTML = teks;
+    </script>
+</body>
+</html>

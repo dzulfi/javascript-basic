@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Javascript</title>
+</head>
+<body>
+    <button onclick="show_name()">Klik aja</button>
+    <button onclick="klikAja()">Pencetin dong</button>
+
+    <select onchange="perubahan(this)">
+        <option value="">--Pilih--</option>
+        <option value="apel">Aple</option>
+        <option value="Jeruk">Jeruk</option>
+        <option value="mangga">Mangga</option>
+    </select>
+    <div id="name"></div>
+    <div id="pilihan"></div>
+    <div id="waktu"></div>
+
+    <div onmouseover="hoverMasuk(this)" onmouseout="hoverKeluar(this)">
+        klik en
+    </div>
+
+    <script>
+        function show_name() {
+            document.getElementById('name').innerHTML = "Kamidi"
+        }
+
+        function klikAja() {
+            alert("hallo apakabar?")
+        }
+
+        function perubahan(element) {
+            document.getElementById('pilihan').innerHTML = element.value
+        }
+
+        function hoverMasuk(elemen) {
+            elemen.style.backgroundColor = "yellow"
+            elemen.innerText = "Mouse Masuk"
+        }
+        function hoverKeluar(elemen) {
+            elemen.style.backgroundColor = "white"
+            elemen.innerText = "klik en"
+        }
+
+        const date = new Date();
+        document.getElementById('waktu').innerHTML = date;
+    </script>
+</body>
+</html>

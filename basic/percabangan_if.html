@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percabangan IF</title>
+</head>
+<body>
+    <input type="number" name="nominal" id="nominal">
+    <div>
+        <label for="">Total belanja: </label>
+        <span id="totalBelanja"></span>
+    </div>
+    <div>
+        <label for="">Berhak mendapatkan hadiah: </label>
+        <span id="hadiah"></span>
+    </div>
+
+    <script>
+        document.getElementById('nominal').addEventListener('keyup', () => {
+            const input = document.getElementById('nominal').value;
+            document.getElementById('totalBelanja').innerHTML = input;
+
+            const result = input > 10000 ? "Selamat anda mendapatkan hadiah" : "Mohon maaf belanjaan anda tidak memenuhi"
+            // console.log(result)
+            document.getElementById('hadiah').innerHTML = result;
+        })
+    </script>
+</body>
+</html>

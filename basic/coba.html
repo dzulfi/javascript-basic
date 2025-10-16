@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>belajar javascript</title>
+</head>
+<body>
+    <div id="coba"></div>
+    <div id="function"></div>
+
+    <script>
+        let name = 'susanti'
+        let address = 'surakarta'
+        let work = 'developer'
+        const work2 = 'networking'
+
+        const data = (name, address) => {
+            console.log(name)
+            console.log(address)
+            return `my name is ${name}, and my address ${address}`
+        }
+
+        function show_function(job) {
+            return `pekerjaan saya ${job}`
+        }
+        function show_function_2() {
+            return `pekerjaan sampingan saya ${work2}`
+        }
+
+        document.getElementById('coba').innerHTML = data('bagas', address)
+        // document.getElementById('function').innerHTML = show_function(work)
+        document.getElementById('function').innerHTML = show_function_2()
+    </script>
+</body>
+</html>

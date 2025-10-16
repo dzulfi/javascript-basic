@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar DOM Javascript</title>
+</head>
+<body>
+    <p class="paragraf">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid assumenda dignissimos earum. Accusamus repellendus voluptatum sit alias laudantium repudiandae veritatis quisquam explicabo culpa officiis, maiores perspiciatis, quos ab eaque nostrum!</p>
+    <p class="paragraf">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid assumenda dignissimos earum. Accusamus repellendus voluptatum sit alias laudantium repudiandae veritatis quisquam explicabo culpa officiis, maiores perspiciatis, quos ab eaque nostrum!</p>
+    <p class="paragraf">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid assumenda dignissimos earum. Accusamus repellendus voluptatum sit alias laudantium repudiandae veritatis quisquam explicabo culpa officiis, maiores perspiciatis, quos ab eaque nostrum!</p>
+
+    <h2 id="judul2">Delete Saya</h2>
+
+    <h1>Aplikasi Rubah Warna</h1>
+    <label for="">Warna latar: </label>
+    <input type="color" id="bg-color" />
+    <br>
+    <label for="">Warna teks: </label>
+    <input type="color" id="text-color">
+    <script>
+        const paragraf = document.getElementsByClassName('paragraf');
+        setInterval(function (){
+            paragraf[0].style.color = 'red';
+            paragraf[1].style.color = 'blue';
+            paragraf[2].style.color = 'green';
+
+            setTimeout(function () {
+                paragraf[0].style.color = 'black'; 
+                paragraf[1].style.color = 'black';
+                paragraf[2].style.color = 'black';
+            }, 500)
+        }, 1000)
+
+        // Membuat Elemen tag html baru dengan javascript
+        const judul = document.createElement('h1');
+        judul.textContent = "Javascript Basic";
+        document.body.append(judul)
+
+        // menghapus element tag html
+        const h2 = document.getElementById('judul2');
+        h2.remove();
+        console.log(h2);
+
+        const bgColor = document.getElementById('bg-color')
+        const txtColor = document.getElementById('text-color')
+
+        bgColor.addEventListener('change', (event) => {
+            document.body.style.backgroundColor = bgColor.value;
+        })
+        txtColor.addEventListener('change', (event) => {
+            document.body.style.color = txtColor.value;
+        })
+    </script>
+</body>
+</html>

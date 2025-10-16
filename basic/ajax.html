@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax Javascript</title>
+</head>
+<body>
+    <h1>Ajax Javascript</h1>
+    <div id="hasil"></div>
+    <button onclick="loadContent()">Load Contnet</button>
+    <div id="hasilGambar"></div>
+    <button id="button" onclick="laodImage()">Load Image</button>
+
+    <script>
+        const xhr = new XMLHttpRequest();
+        const url = "https://api.github.com/users/petanikode";
+        const urlImage = "https://api.github.com/users/petanikode";
+        function loadContent() {
+            xhr.onreadystatechange = function(){
+                if (this.readyState == 4 && this.status == 200) {
+                    document.getElementById("hasil").innerHTML = this.responseText;
+                }
+            };
+            xhr.open("GET", url, true);
+            xhr.send()
+        }
+
+        function laodImage() {
+            xhr.onloadstart = function () {
+                document.getElementById("button").innerHTML = "Loading ...";
+            }
+
+            xhr.onerror = function () {
+                alert("Gagal mengambil data");
+            }
+
+            xhr.onloadend = function () {
+                if (this.responseText !== "") {
+                    const data = JSON.parse(this.responseText);
+                    const img = document.createElement("img");
+                    img.src = data.avatar_url;
+                    const name = document.createElement("h3");
+                    name.innerHTML = data.name;
+
+                    document.getElementById("hasilGambar").append(img, name);
+                    document.getElementById("button").innerHTML = "Done";
+
+                    setTimeout(function () {
+                        document.getElementById("button").innerHTML = "Load lagi";
+                    }, 3000)
+                }
+            }
+
+            xhr.open("GET", urlImage, true);
+            xhr.send();
+        }
+
+        function clearResult(){
+            document.getElementById("hasilGambar").innerHTML = "";
+        }
+    </script>
+</body>
+</html>
